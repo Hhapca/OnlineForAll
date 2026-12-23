@@ -36,22 +36,22 @@ internal static class Check
 		{
 			ulong guestId = Session.PlayerId(Session.MakeSecret());
 			LobbySettings s = new LobbySettings();
-			s.Name = "Perché no";
-			s.Password = "segreta";
+			s.Name = "Café";
+			s.Password = "secret";
 			Must(host.Host(s, 1, "Anna") == Error.None && host.Code.Length == 6, "host, code");
 			Must(guest.Search("") == Error.None && Until(host, guest, delegate { return guest.GetListings().Count == 1; }), "found");
 			Listing found = guest.GetListings()[0];
-			Must(found.Name == "Perché no" && found.HasPassword && found.MaxPlayers == 10 && found.IsJoinable, "listing");
-			Must(guest.Join(found.Address, guestId, "Bruno", "segreta") == Error.None && Until(host, guest, delegate { return guest.IsActive && host.GetMembers().Count == 2; }), "joined with password");
+			Must(found.Name == "Café" && found.HasPassword && found.MaxPlayers == 10 && found.IsJoinable, "listing");
+			Must(guest.Join(found.Address, guestId, "Bruno", "secret") == Error.None && Until(host, guest, delegate { return guest.IsActive && host.GetMembers().Count == 2; }), "joined with password");
 			Member me = guest.GetMembers()[1];
 			Must(me.Id == guestId && me.Name == "Bruno" && me.IsConnected && !me.IsHost && guest.GetMembers()[0].IsHost, "members");
 			host.SetPresence(1, 0, 0, 0, true);
 			host.SetPresence(guestId, 9, 0, 0, true);
-			guest.Chat(Channel.Nearby, "però", 0, Loudness.Normal);
-			Must(Until(host, guest, delegate { return Has("host Chat Bruno però  far"); }), "nearby chat, lower with the distance");
-			host.StartMatch("mappa 3");
+			guest.Chat(Channel.Nearby, "déjà vu", 0, Loudness.Normal);
+			Must(Until(host, guest, delegate { return Has("host Chat Bruno déjà vu  far"); }), "nearby chat, lower with the distance");
+			host.StartMatch("map 3");
 			host.Send(0, 7, new byte[] { 1, 2, 255 }, true);
-			Must(Until(host, guest, delegate { return Has("guest MatchStarted  mappa 3") && Has("01-02-FF"); }), "match and message of the game");
+			Must(Until(host, guest, delegate { return Has("guest MatchStarted  map 3") && Has("01-02-FF"); }), "match and message of the game");
 			host.Kick(guestId);
 			Must(Until(host, guest, delegate { return Has("guest Left") && !guest.IsActive; }), "kick");
 		}

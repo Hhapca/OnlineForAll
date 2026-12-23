@@ -31,7 +31,7 @@ TEST(Lobby_Refusals)
 	World w;
 	for (int i = 0; i < 4; ++i) { w.Add(); }
 	LobbySettings l;
-	l.password = "segreto";
+	l.password = "secret";
 	l.maxPlayers = 2;
 	l.joinDuringMatch = false;
 	CHECK(w.S[0]->Host(l, World::Me(0)) == Error::None);
@@ -44,17 +44,17 @@ TEST(Lobby_Refusals)
 		return w.S[i]->IsActive() ? Error::None : w.Last(i, EventType::JoinFailed)->error;
 	};
 	CHECK(attempt(1, World::Me(1), "") == Error::WrongPassword);
-	CHECK(attempt(1, World::Me(1), "Segreto") == Error::WrongPassword);
-	CHECK(attempt(1, World::Me(0), "segreto") == Error::AlreadyInLobby);
-	CHECK(attempt(1, World::Me(1), "segreto") == Error::None);
-	CHECK(attempt(2, World::Me(2), "segreto") == Error::LobbyFull);
+	CHECK(attempt(1, World::Me(1), "Secret") == Error::WrongPassword);
+	CHECK(attempt(1, World::Me(0), "secret") == Error::AlreadyInLobby);
+	CHECK(attempt(1, World::Me(1), "secret") == Error::None);
+	CHECK(attempt(2, World::Me(2), "secret") == Error::LobbyFull);
 	CHECK(w.S[0]->Ban(101) == Error::None);
 	w.Run(200);
 	CHECK(w.S[1]->GetState() == SessionState::Idle && w.S[1]->GetLastError() == Error::Banned);
-	CHECK(attempt(1, World::Me(1), "segreto") == Error::Banned);
-	CHECK(attempt(1, World::Me(9), "segreto") == Error::Banned); // another name from the same place
+	CHECK(attempt(1, World::Me(1), "secret") == Error::Banned);
+	CHECK(attempt(1, World::Me(9), "secret") == Error::Banned); // another name from the same place
 	CHECK(w.S[0]->StartMatch("x") == Error::None);
-	CHECK(attempt(2, World::Me(2), "segreto") == Error::MatchInProgress);
+	CHECK(attempt(2, World::Me(2), "secret") == Error::MatchInProgress);
 	CHECK(w.S[3]->Join({ 77, 77 }, World::Me(3)) == Error::None);
 	CHECK(w.Until([&] { return w.Count(3, EventType::JoinFailed) == 1; }));
 	CHECK(w.S[3]->GetLastError() == Error::Timeout);
@@ -161,7 +161,7 @@ TEST(Search_CodesAndQuickMatch)
 	World w;
 	for (int i = 0; i < 4; ++i) { w.Add(); }
 	LobbySettings open, secret;
-	open.name = "Aperta";
+	open.name = "Open";
 	open.mode = "duel";
 	open.attributes["region"] = "eu";
 	secret.visibility = Visibility::Private;
@@ -170,7 +170,7 @@ TEST(Search_CodesAndQuickMatch)
 	LanDirectory d(w.Net.Open(World::Ip(50), 0), "test");
 	auto look = [&](const std::string& code) { d.Search(code); for (int i = 0; i < 60; ++i) { w.Run(16); d.Update(w.Net.GetNow()); } return d.GetResults(); };
 	auto found = look("");
-	CHECK(found.size() == 1 && found[0].name == "Aperta" && found[0].attributes.at("region") == "eu");
+	CHECK(found.size() == 1 && found[0].name == "Open" && found[0].attributes.at("region") == "eu");
 	std::string code = w.S[1]->GetLobby().code;
 	for (char& c : code) { if (c >= 'A' && c <= 'Z') { c = char(c + 32); } }
 	found = look(code);
@@ -190,7 +190,7 @@ TEST(Search_CodesAndQuickMatch)
 		for (int k = 0; k < 1500 && q.GetState() != QuickMatchState::Done && q.GetState() != QuickMatchState::Failed; ++k) { w.Run(16); q.Update(w.Net.GetNow()); }
 		return q.GetState();
 	};
-	CHECK(play(2, "duel", "eu") == QuickMatchState::Done && !w.S[2]->IsHost() && w.S[2]->GetLobby().name == "Aperta");
+	CHECK(play(2, "duel", "eu") == QuickMatchState::Done && !w.S[2]->IsHost() && w.S[2]->GetLobby().name == "Open");
 	CHECK(play(3, "duel", "us") == QuickMatchState::Done && w.S[3]->IsHost());
 	CHECK(w.Count(2, EventType::JoinFailed) == 0);
 }
@@ -221,16 +221,16 @@ TEST(Party_FollowsTheLeader)
 TEST(Chat_ChannelsAndLimits)
 {
 	World w;
-	w.Config.textFilter = [](PlayerId, std::string& text) { WordFilter f; f.Add("brutto"); text = f.Apply(text); return text.find("http") == std::string::npos; };
+	w.Config.textFilter = [](PlayerId, std::string& text) { WordFilter f; f.Add("stupid"); text = f.Apply(text); return text.find("http") == std::string::npos; };
 	CHECK(w.Fill(4)); // teams: 0,2 against 1,3
 	w.Run(100);
 	w.Forget();
-	w.S[1]->SendChat(channels::All, "ciao  brutto\n");
-	w.S[2]->SendChatLine("/t solo noi", channels::All);
+	w.S[1]->SendChat(channels::All, "hello  stupid\n");
+	w.S[2]->SendChatLine("/t only us", channels::All);
 	w.S[3]->SendChatLine("/w P1 psst", channels::All);
 	w.Run(300);
 	CHECK(w.Count(0, EventType::Chat) == 2 && w.Count(1, EventType::Chat) == 2 && w.Count(2, EventType::Chat) == 2 && w.Count(3, EventType::Chat) == 2);
-	CHECK(w.S[0]->GetHistory()[0].text == "ciao ******" && w.S[0]->GetHistory()[1].text == "solo noi");
+	CHECK(w.S[0]->GetHistory()[0].text == "hello ******" && w.S[0]->GetHistory()[1].text == "only us");
 	CHECK(w.S[1]->GetHistory()[1].text == "psst" && w.S[1]->GetHistory()[1].channel == channels::Private);
 	w.Run(3000);
 	w.Forget();
@@ -246,13 +246,13 @@ TEST(Chat_ChannelsAndLimits)
 	w.S[3]->SendQuick(channels::All, 12, 34);
 	w.Run(300);
 	CHECK(w.Count(0, EventType::Chat) == 0 && w.Last(2, EventType::Chat)->chat.quickId == 12 && w.Last(2, EventType::Chat)->chat.quickValue == 34);
-	w.S[2]->Report(101, "insulti");
+	w.S[2]->Report(101, "insults");
 	w.Run(300);
 	const Event* report = w.Last(0, EventType::Reported);
 	CHECK(report && report->player == 101 && report->other == 102 && report->text.find("spam") != std::string::npos);
 	bool called = false;
-	w.S[1]->OnCommand = [&](const std::string& name, const std::string& rest) { called = name == "dado" && rest == "20"; return called; };
-	CHECK(w.S[1]->SendChatLine("/dado 20", 0) == Error::None && called && w.S[1]->SendChatLine("/boh", 0) == Error::NotFound);
+	w.S[1]->OnCommand = [&](const std::string& name, const std::string& rest) { called = name == "dice" && rest == "20"; return called; };
+	CHECK(w.S[1]->SendChatLine("/dice 20", 0) == Error::None && called && w.S[1]->SendChatLine("/what", 0) == Error::NotFound);
 }
 
 TEST(Chat_Nearby)
@@ -265,14 +265,14 @@ TEST(Chat_Nearby)
 	place(102, 1000);
 	place(103, 3000);
 	w.Forget();
-	w.S[1]->SendChat(channels::Nearby, "normale");
+	w.S[1]->SendChat(channels::Nearby, "normal");
 	w.Run(200);
 	CHECK(w.Last(0, EventType::Chat)->volume == 1.f && w.Last(2, EventType::Chat)->volume > 0.1f && w.Last(2, EventType::Chat)->volume < 0.6f && w.Count(3, EventType::Chat) == 0);
 	w.Forget();
-	w.S[1]->SendChat(channels::Nearby, "piano", 0, Loudness::Whisper);
+	w.S[1]->SendChat(channels::Nearby, "quiet", 0, Loudness::Whisper);
 	w.Run(200);
 	CHECK(w.Count(0, EventType::Chat) == 1 && w.Count(2, EventType::Chat) == 0);
-	w.S[1]->SendChat(channels::Nearby, "forte", 0, Loudness::Shout);
+	w.S[1]->SendChat(channels::Nearby, "loud", 0, Loudness::Shout);
 	w.Run(200);
 	CHECK(w.Count(3, EventType::Chat) == 1);
 
@@ -478,7 +478,7 @@ TEST(Soak_FullLobbyOnABadNetwork)
 		case 0: s.SetReady(random() % 2 == 0); break;
 		case 1: s.SetTeam(static_cast<int>(random() % 2)); break;
 		case 2: s.SetAttribute("k" + std::to_string(random() % 3), std::to_string(random() % 5)); break;
-		case 3: s.SendChat(uint8_t(random() % 4), "messaggio"); break;
+		case 3: s.SendChat(uint8_t(random() % 4), "message"); break;
 		case 4: s.SendVoice(channels::All, Bytes(80, 1)); break;
 		case 5: w.Net.SetOffline(World::Ip(who), random() % 2 == 0); break;
 		case 6: if (w.S[0]->GetLobby().phase == LobbyPhase::Lobby) { w.S[0]->StartMatch("m"); } else { w.S[0]->EndMatch(); } break;

@@ -65,7 +65,7 @@ TEST(Chat_TeamStaysInTheTeam)
 - The numbers of `Error`, channels and messages travel on the network: add at the end, never move them.
 - If the format of the packets changes, raise `ProtocolVersion` in `net_host.cpp`.
 - In the structures of `ofa_c.h` new fields go at the end.
-- A new feature is also written in the guides, in both languages.
+- A new feature is also written in the guides.
 
 ## Possible next steps
 

@@ -53,13 +53,13 @@ int RunCApiTest(void)
 			{
 				ofa_set_presence(host, 1, 0, 0, 0, 1);
 				ofa_set_presence(host, client_id, 5, 0, 0, 1);
-				ofa_chat(client, 3, "ciao", 0, 1);
+				ofa_chat(client, 3, "hello", 0, 1);
 				step = 2;
 			}
 		}
 		while (ofa_poll(host, &e))
 		{
-			if (e.type == OFA_CHAT && strcmp(e.text, "ciao") == 0 && strcmp(e.player_name, "Client") == 0 && e.volume > 0 && e.volume < 1) { step = 3; }
+			if (e.type == OFA_CHAT && strcmp(e.text, "hello") == 0 && strcmp(e.player_name, "Client") == 0 && e.volume > 0 && e.volume < 1) { step = 3; }
 		}
 	}
 	result = step == 3 && ofa_member_count(host) == 2 ? 0 : 1;

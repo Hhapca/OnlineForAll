@@ -1,6 +1,6 @@
 # Unity, Godot and other engines
 
-The core is C++ without an engine. Who does not use C++ goes through the library `OnlineForAll.dll` and its C interface, [`ofa_c.h`](../../core/include/ofa/ofa_c.h).
+The core is C++ without an engine. Who does not use C++ goes through the library `OnlineForAll.dll` and its C interface, [`ofa_c.h`](../core/include/ofa/ofa_c.h).
 
 ```powershell
 .\tools\build.ps1 -Shared

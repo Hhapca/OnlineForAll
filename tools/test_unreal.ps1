@@ -37,7 +37,7 @@ function Start-Copy($role) {
     Start-Process $editor "$common -OFARole=$role -abslog=`"$run\$role.log`"" -PassThru -WindowStyle Hidden
 }
 $free = (Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory / 1MB
-if ($free -lt 2.4) { throw ('Only {0:n1} GB of memory left, two copies of Unreal need 2,4: close something and try again.' -f $free) }
+if ($free -lt 2.4) { throw ('Only {0:n1} GB of memory left, two copies of Unreal need 2.4: close something and try again.' -f $free) }
 $a = Start-Copy 'host'
 $b = Start-Copy 'join'
 # over when both have given a verdict, or one has failed; normally about a minute

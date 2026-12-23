@@ -2,9 +2,7 @@
 
 **Online play for any game.** Lobbies, quick match, chat, nearby chat, voice, reconnection and tools for a fair match, in plain C++ that depends on no engine. There is a ready plugin for Unreal Engine, a C# file for Unity and Godot, and a C interface for everything else.
 
-[Leggi in italiano](README.it.md)
-
-> Version 0.1.0. It passes its tests on Windows and Linux, on simulated bad networks and between programs on one computer. It has **not** been tried yet between different computers or over the internet: see [what has been tried](docs/en/4-SECURITY_AND_LIMITS.md#what-has-been-tried).
+> Version 0.1.0. It passes its tests on Windows and Linux, on simulated bad networks and between programs on one computer. It has **not** been tried yet between different computers or over the internet: see [what has been tried](docs/4-SECURITY_AND_LIMITS.md#what-has-been-tried).
 
 ## What it does
 
@@ -23,7 +21,7 @@ It weighs little: the core is about 5,000 lines without dependencies, and needs 
 
 ## What it does not do
 
-It does not replicate the match (the engine does), does not encrypt, and does not get through home routers: playing over the internet needs an open port, or a Steam/EOS adapter that is **not included** but has its place ready. Everything is in [Security and limits](docs/en/4-SECURITY_AND_LIMITS.md).
+It does not replicate the match (the engine does), does not encrypt, and does not get through home routers: playing over the internet needs an open port, or a Steam/EOS adapter that is **not included** but has its place ready. Everything is in [Security and limits](docs/4-SECURITY_AND_LIMITS.md).
 
 ## Start
 
@@ -73,11 +71,11 @@ void Play()
 
 ## Documentation
 
-1. [Guide](docs/en/1-GUIDE.md): from the first ten minutes to every feature, events, errors
-2. [Unreal](docs/en/2-UNREAL.md): Blueprint and C++
-3. [Unity, Godot and other engines](docs/en/3-OTHER_ENGINES.md)
-4. [Security and limits](docs/en/4-SECURITY_AND_LIMITS.md): before releasing
-5. [Working on OnlineForAll](docs/en/5-DEVELOPMENT.md): how it is made, tests, adding things
+1. [Guide](docs/1-GUIDE.md): from the first ten minutes to every feature, events, errors
+2. [Unreal](docs/2-UNREAL.md): Blueprint and C++
+3. [Unity, Godot and other engines](docs/3-OTHER_ENGINES.md)
+4. [Security and limits](docs/4-SECURITY_AND_LIMITS.md): before releasing
+5. [Working on OnlineForAll](docs/5-DEVELOPMENT.md): how it is made, tests, adding things
 
 ## Folders
 
@@ -88,7 +86,7 @@ bindings/   C#
 examples/   a lobby with chat in a terminal
 tests/      automatic tests
 tools/      build, check, package
-docs/       guides, in English and Italian
+docs/       the guides
 ```
 
 ## Licence

@@ -85,7 +85,7 @@ void UOFATestDriver::HostStep()
 	case 0:
 	{
 		FOFALobbySettings S;
-		S.Name = TEXT("Prova");
+		S.Name = TEXT("Trial");
 		S.Map = TEXT("/Engine/Maps/Entry");
 		S.MaxPlayers = 4;
 		S.bRequireReady = true;
@@ -116,12 +116,12 @@ void UOFATestDriver::HostStep()
 		const TArray<FOFARewindHit> Then = Lag->ConfirmShot(Seen, Mine->GetActorLocation(), Before - Mine->GetActorLocation(), 5000.f, Mine);
 		Other->SetActorLocation(Before);
 		if (Then.Num() != 1 || Then[0].Actor != Other) { Finish(false, TEXT("lag compensation missed")); return; }
-		O->SendChat(EOFAChannel::Nearby, TEXT("vicino"));
+		O->SendChat(EOFAChannel::Nearby, TEXT("near"));
 		Next(TEXT("shot confirmed where the target was"));
 		break;
 	}
 	case 4:
-		if (Heard.Contains(TEXT("sentito"))) { Next(TEXT("answer heard")); }
+		if (Heard.Contains(TEXT("heard"))) { Next(TEXT("answer heard")); }
 		break;
 	case 5:
 		// the connection of the match is cut, not the one of the lobby: the other one must come back by itself
@@ -167,10 +167,10 @@ void UOFATestDriver::JoinStep()
 		Next(TEXT("in the lobby"));
 		break;
 	case 2:
-		if (World && World->GetNetMode() == NM_Client && Heard.Contains(TEXT("vicino")))
+		if (World && World->GetNetMode() == NM_Client && Heard.Contains(TEXT("near")))
 		{
 			if (NearbyVolume <= 0.f || NearbyVolume >= 1.f) { Finish(false, TEXT("wrong volume")); return; }
-			O->SendChat(EOFAChannel::Nearby, TEXT("sentito"));
+			O->SendChat(EOFAChannel::Nearby, TEXT("heard"));
 			Next(*FString::Printf(TEXT("in the match, heard at volume %.2f"), NearbyVolume));
 		}
 		break;

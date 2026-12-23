@@ -55,7 +55,7 @@ TEST(Text_Clean)
 	CHECK(CleanText("\xC0\xAF\xED\xA0\x80", 50).empty());      // overlong, surrogate
 	CHECK(CleanText("ab cd", 3) == "ab");
 	std::string name, rest;
-	CHECK(ParseCommand("/T  ciao a tutti", name, rest) && name == "t" && rest == "ciao a tutti");
+	CHECK(ParseCommand("/T  hello everybody", name, rest) && name == "t" && rest == "hello everybody");
 	CHECK(ParseCommand("/help", name, rest) && rest.empty());
 	CHECK(!ParseCommand("//x", name, rest) && !ParseCommand("/", name, rest) && !ParseCommand("x/", name, rest));
 	WordFilter f;
