@@ -72,4 +72,8 @@ docs/       guide, in italiano e in inglese
 
 ## Licenza
 
-Non ancora scelta: fino ad allora tutti i diritti sono riservati.
+[MIT](LICENSE): si può usare in qualsiasi gioco, anche a pagamento. L'unica condizione è conservare la nota di copyright e il testo della licenza insieme al codice o al gioco che lo contiene. Per esempio nei titoli di coda o nel file delle licenze di terzi:
+
+> OnlineForAll, Copyright (c) 2026 Hhapca, licenza MIT
+
+Le modifiche a questo repository sono approvate dal proprietario: vedi [come proporne una](CONTRIBUTING.md).

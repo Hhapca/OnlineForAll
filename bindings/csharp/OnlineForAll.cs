@@ -1,3 +1,4 @@
+// Copyright (c) 2026 Hhapca. MIT licence: see LICENSE in the OnlineForAll repository.
 // OnlineForAll for C#: Unity, Godot .NET, MonoGame or a plain program. Copy this file and OnlineForAll.dll into the project.
 // Written in old C# on purpose, so every engine can compile it.
 using System;

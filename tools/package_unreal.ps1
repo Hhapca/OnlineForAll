@@ -12,7 +12,7 @@ if (Test-Path $out) {
     Remove-Item -Recurse -Force "$out\Source"
 }
 New-Item -ItemType Directory -Force "$out\Source\OnlineForAll\Core" | Out-Null
-Copy-Item "$root\unreal\OnlineForAll\OnlineForAll.uplugin" $out -Force
+Copy-Item "$root\unreal\OnlineForAll\OnlineForAll.uplugin", "$root\LICENSE" $out -Force
 Copy-Item "$root\unreal\OnlineForAll\Source\*" "$out\Source" -Recurse -Force
 Copy-Item "$root\core\include", "$root\core\src" "$out\Source\OnlineForAll\Core" -Recurse -Force
 Write-Host "Plugin ready: $out"

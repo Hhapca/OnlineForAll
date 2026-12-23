@@ -93,4 +93,8 @@ docs/       guides, in English and Italian
 
 ## Licence
 
-Not chosen yet: until then all rights are reserved.
+[MIT](LICENSE): use it in any game, commercial ones too. The one condition is to keep the copyright notice and the licence text with the code or the game that contains it. For instance, in the credits or in the file of third-party licences:
+
+> OnlineForAll, Copyright (c) 2026 Hhapca, MIT licence
+
+Changes to this repository are approved by its owner: see [how to propose one](CONTRIBUTING.md).
