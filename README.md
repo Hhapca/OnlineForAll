@@ -4,7 +4,7 @@
 
 [Leggi in italiano](README.it.md)
 
-> Version 0.1.0. It passes its tests on Windows, on simulated bad networks and between programs on one computer. It has **not** been tried yet between different computers or over the internet: see [what has been tried](docs/en/4-SECURITY_AND_LIMITS.md#what-has-been-tried).
+> Version 0.1.0. It passes its tests on Windows and Linux, on simulated bad networks and between programs on one computer. It has **not** been tried yet between different computers or over the internet: see [what has been tried](docs/en/4-SECURITY_AND_LIMITS.md#what-has-been-tried).
 
 ## What it does
 

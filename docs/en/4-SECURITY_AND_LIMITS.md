@@ -46,12 +46,12 @@ Chat between people also brings duties: reports, muting, minimum age, platform r
 | simulated networks with delays, losses, doubles and cuts | yes |
 | two programs on the same computer, over real sockets | yes |
 | C and C# interface with the DLL | yes |
-| plugin in an empty Unreal 5.7 project | it compiles; the match between two copies **not yet** |
+| plugin in an empty Unreal 5.7 project: a match between two copies on the same computer | yes |
 | two different computers, Wi-Fi, internet | **no** |
 | microphone and loudspeakers | **no** |
 | Unity editor and Godot | **no** |
-| Linux, macOS, consoles, phones | **no** |
-| `CMakeLists.txt` | **no**: written, but the development computer has no CMake |
+| macOS, consoles, phones | **no** |
+| Linux and `CMakeLists.txt` (core) | yes, on the computers of GitHub |
 | Unreal dedicated server | **no** |
 
 This is version 0.1.0, the first. Before a real release it must be tried between different computers and with real people.

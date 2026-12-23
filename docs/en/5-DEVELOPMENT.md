@@ -36,7 +36,7 @@ You need Visual Studio 2022 with C++ (the Build Tools alone are enough).
 | `.\tools\check_docs.ps1` | compiles the examples of the guides |
 | `.\tools\test_unreal.ps1` | the plugin in an empty project, a match between two copies |
 
-`test_unreal.ps1` needs about 4 GB of free memory. If Unreal is not in the usual folder, set `OFA_UE_ROOT`.
+`test_unreal.ps1` needs about 2.5 GB of free memory. If Unreal is not in the usual folder, set `OFA_UE_ROOT`.
 
 At every push to GitHub, `.github/workflows/check.yml` repeats the tests on Windows and Linux.
 

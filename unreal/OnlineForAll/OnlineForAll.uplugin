@@ -11,5 +11,8 @@
 	"Installed": false,
 	"Modules": [
 		{ "Name": "OnlineForAll", "Type": "Runtime", "LoadingPhase": "PreDefault" }
+	],
+	"Plugins": [
+		{ "Name": "OnlineSubsystemUtils", "Enabled": true }
 	]
 }

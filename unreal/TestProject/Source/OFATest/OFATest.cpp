@@ -69,7 +69,7 @@ void UOFATestDriver::Finish(bool bPass, const TCHAR* Why)
 bool UOFATestDriver::Tick(float)
 {
 	if (bDone) { return true; }
-	if (FPlatformTime::Seconds() - StepAt > 60.0) { Finish(false, *FString::Printf(TEXT("stuck at step %d"), Step)); return true; }
+	if (FPlatformTime::Seconds() - StepAt > 40.0) { Finish(false, *FString::Printf(TEXT("stuck at step %d"), Step)); return true; }
 	if (Role == TEXT("host")) { HostStep(); }
 	else { JoinStep(); }
 	return true;

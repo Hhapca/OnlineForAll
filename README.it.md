@@ -4,7 +4,7 @@
 
 [Read in English](README.md)
 
-> Versione 0.1.0. Supera le sue prove su Windows, su reti cattive simulate e tra programmi sullo stesso computer. **Non** è ancora stato provato tra computer diversi né su internet: vedi [che cosa è stato provato](docs/it/4-SICUREZZA_E_LIMITI.md#che-cosa-è-stato-provato).
+> Versione 0.1.0. Supera le sue prove su Windows e Linux, su reti cattive simulate e tra programmi sullo stesso computer. **Non** è ancora stato provato tra computer diversi né su internet: vedi [che cosa è stato provato](docs/it/4-SICUREZZA_E_LIMITI.md#che-cosa-è-stato-provato).
 
 ## Che cosa fa
 

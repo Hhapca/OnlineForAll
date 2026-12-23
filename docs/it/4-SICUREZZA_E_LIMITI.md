@@ -46,12 +46,12 @@ La chat tra persone comporta anche doveri: segnalazioni, silenziamento, età min
 | reti simulate con ritardi, perdite, doppioni e interruzioni | sì |
 | due programmi sullo stesso computer, con socket veri | sì |
 | interfaccia C e C# con la DLL | sì |
-| plugin in un progetto Unreal 5.7 vuoto | compila; la partita tra due copie **non ancora** |
+| plugin in un progetto Unreal 5.7 vuoto: partita tra due copie sullo stesso computer | sì |
 | due computer diversi, Wi-Fi, internet | **no** |
 | microfono e altoparlanti | **no** |
 | editor di Unity e Godot | **no** |
-| Linux, macOS, console, telefoni | **no** |
-| `CMakeLists.txt` | **no**: scritto, ma sul computer di sviluppo non c'è CMake |
+| macOS, console, telefoni | **no** |
+| Linux e `CMakeLists.txt` (nucleo) | sì, sui computer di GitHub |
 | server dedicato di Unreal | **no** |
 
 È la versione 0.1.0: la prima. Prima di un'uscita vera va provata tra computer diversi e con persone vere.
