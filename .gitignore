@@ -1,0 +1,9 @@
+/build/
+/dist/
+unreal/TestProject/Plugins/
+unreal/TestProject/Binaries/
+unreal/TestProject/Intermediate/
+unreal/TestProject/Saved/
+unreal/TestProject/DerivedDataCache/
+.vs/
+*.sln
