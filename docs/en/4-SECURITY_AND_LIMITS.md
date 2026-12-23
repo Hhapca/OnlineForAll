@@ -52,6 +52,7 @@ Chat between people also brings duties: reports, muting, minimum age, platform r
 | Unity editor and Godot | **no** |
 | macOS, consoles, phones | **no** |
 | Linux and `CMakeLists.txt` (core) | yes, on the computers of GitHub |
+| packaged Unreal game, without the editor | **no** |
 | Unreal dedicated server | **no** |
 
 This is version 0.1.0, the first. Before a real release it must be tried between different computers and with real people.

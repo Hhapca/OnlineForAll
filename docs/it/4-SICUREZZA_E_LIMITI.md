@@ -52,6 +52,7 @@ La chat tra persone comporta anche doveri: segnalazioni, silenziamento, età min
 | editor di Unity e Godot | **no** |
 | macOS, console, telefoni | **no** |
 | Linux e `CMakeLists.txt` (nucleo) | sì, sui computer di GitHub |
+| gioco Unreal impacchettato, senza editor | **no** |
 | server dedicato di Unreal | **no** |
 
 È la versione 0.1.0: la prima. Prima di un'uscita vera va provata tra computer diversi e con persone vere.
